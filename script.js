@@ -8,7 +8,7 @@ const unlockDate = new Date("2026-12-25T00:00:00+08:00");
 // TEMPORARY TEST MODE:
 // Set true to preview the tree before Christmas.
 // Set false before publishing the website.
-const TEST_MODE = false;
+const TEST_MODE = true;
 
 const waitingScreen = document.getElementById("waitingScreen");
 const treeScreen = document.getElementById("treeScreen");
