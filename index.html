@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17283b">
+  <title>A Christmas Surprise for Lovely Nallares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="christmas-garland" id="christmasGarland" aria-hidden="true">
+    <div class="garland-wire"></div>
+    <div class="garland-bulbs" id="garlandBulbs"></div>
+  </div>
+
+  <main>
+    <!-- UPDATED OPENING PAGE: inspired by lovely_christmas_deluxe_v3 -->
+    <section class="screen waiting-screen" id="waitingScreen">
+      <nav class="topbar"><span class="brand-mark">✳</span><span>THE CHRISTMAS EDITION</span><span class="topbar-year">MMXXVI</span></nav>
+      <div class="hero-layout">
+        <div class="hero-copy-block">
+          <p class="eyebrow"><span></span> A LITTLE MAGIC, MADE JUST FOR YOU</p>
+          <p class="recipient">To <em>Lovely Nallares</em></p>
+          <h1>Some gifts are<br>wrapped in <i>moments.</i></h1>
+          <p class="hero-description">A quiet little corner of Christmas, filled with warm wishes, tiny surprises, and a message waiting just for you.</p>
+          <div class="date-line"><span class="date-icon">✧</span><span>DECEMBER 25, 2026</span><span class="date-divider"></span><span>PHILIPPINE TIME</span></div>
+          <div class="countdown-wrap">
+            <p class="countdown-label">THE MAGIC BEGINS IN</p>
+            <div class="countdown" aria-label="Countdown to Christmas">
+              <div class="time-unit"><strong id="days">000</strong><span>DAYS</span></div><b>:</b>
+              <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
+              <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b>
+              <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+            </div>
+          </div>
+          <p class="lock-status" id="lockStatus">✦ This little surprise is waiting for Christmas.</p>
+          <button class="gold-button" id="openGiftButton" disabled><span>OPEN YOUR SURPRISE</span><b>↗</b></button>
+          <p class="preview-note">A little reminder that you are worth celebrating.</p>
+        </div>
+        <div class="hero-art">
+          <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+          <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div><div class="art-spark spark-c">·</div>
+          <div class="mini-evergreen" aria-hidden="true">
+            <span class="tree-star">✦</span><i class="tree-layer layer-one"></i><i class="tree-layer layer-two"></i><i class="tree-layer layer-three"></i>
+            <b class="tree-bauble bauble-one"></b><b class="tree-bauble bauble-two"></b><b class="tree-bauble bauble-three"></b><b class="tree-bauble bauble-four"></b>
+            <span class="tree-trunk"></span>
+          </div>
+          <div class="hero-gift" id="heroGift" aria-label="A wrapped Christmas present">
+            <div class="hero-bow"><i></i><i></i></div><div class="hero-lid"><span></span></div><div class="hero-box"><span class="hero-ribbon"></span></div><div class="gift-shadow"></div>
+          </div>
+          <div class="art-caption"><span>01</span><i></i><span>A PRESENT FOR YOU</span></div>
+        </div>
+      </div>
+      <footer class="landing-footer"><span>MADE WITH CARE</span><span>✧</span><span>CHRISTIAN ♡</span></footer>
+    </section>
+
+    <!-- TREE SCREEN -->
+    <section class="screen tree-screen hidden" id="treeScreen">
+      <header class="tree-header">
+        <p class="eyebrow">DECEMBER 25, 2026</p>
+        <h1>Merry Christmas, <em>Lovely</em></h1>
+        <p class="tree-intro">Every present has a message for you.<br>The star holds the longest letter.</p>
+      </header>
+
+      <div class="scene-wrap">
+        <canvas id="christmasCanvas" aria-label="Interactive 3D Christmas tree. Click the star or a present."></canvas>
+        <p class="scene-hint">Click the golden star or a present to open it</p>
+      </div>
+      <div class="music-dock" id="musicDock">
+        <div class="music-label">
+          <span class="music-note">♫</span>
+          <span><strong>Star ng Pasko</strong><small>ABS-CBN Music All Star · 2009</small></span>
+        </div>
+        <div class="spotify-player"><audio id="bgMusic" controls preload="auto" loop src="star-ng-pasko.mp3">Your browser does not support audio.</audio></div>
+      </div>
+
+      <div class="tree-message">
+        Merry Christmas, Lovely. I hope this little surprise reminds you how special you are.
+        May your days be filled with warmth, happiness, and beautiful memories.
+      </div>
+      <p class="tree-footer">Made with love, just for you. <span class="tiny-star">✦</span></p>
+
+    </section>
+  </main>
+
+  <!-- LETTER MODAL -->
+  <div class="modal hidden" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <article class="letter-card">
+      <button class="close-button" id="closeModal" aria-label="Close letter">×</button>
+      <div class="letter-seal">✦</div>
+      <p class="letter-eyebrow">A LETTER, JUST FOR YOU</p>
+      <h2 id="letterTitle">Dear you</h2>
+      <div class="letter-rule"><span>❦</span></div>
+      <p class="letter-content" id="letterContent"></p>
+      <p class="letter-signature" id="letterSignature">With love, Christian ♡</p>
+    </article>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+  <script src="tree3d.js"></script>
+</body>
+</html>
